@@ -1,8 +1,8 @@
 # Data Format - How data would be read from the IoT Devices
-Each of the data types (Mi Weigh, Production, Engineering) will have its own format and data transfer layer will expect the data to be written in a specific format which will be described below. All the data source files **MUST** have .log as their extension.
+Each of the data types (Mi Weigh, Production, Engineering) will have its own format and data transfer layer will expect the data to be written in a specific format which will be described below. All the data source files **MUST** have .log as their extension. For this iteration, all the data files will be in the same directory C:/Data/ and data parser will parse the number of attributes to see which type of data it is. In later stages, a better (but complex) strategy could be used in which separate pipelines are defined for each data types and different source directories could be defined for each data.
 
 ## Mi Weigh Data
-**Data Source Directory: C:/Data/MW/**
+**Data Source Directory: C:/Data/**
 
 ### **Data Format:**
 Mi Weigh data have three major events which are being logged (e.g. START, END, SCALE). Each of these events will have its own format as described below:
