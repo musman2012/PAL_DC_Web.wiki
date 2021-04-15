@@ -18,3 +18,19 @@ Mi Weigh data have three major events which are being logged (e.g. START, END, S
 **SCALE TRANSACTION FORMAT**
 
 `"TIMESTAMP",	"Machine_ID", "FLAG",	"Batch_ID",	"Scale",	"Op_Name",	"Set_Point", "Avg_Wght", "PPM",	"T1PPM"`
+
+## Production Data
+
+Production data has three types of records which will be sent to the cloud and following would be the format of them:
+
+**MACHINE PRODUCTION DATA FORMAT**
+
+`"TIMESTAMP",	"Serial_Num", "User",	"Product",	"Recipe", "Tool",	"Cycles",	"Total_Packs", "Run_Time", "Idle_Time", "Alarm_Time",	"Next_Machine",	"Printer"`
+
+**ALARM DATA FORMAT**
+
+`"TIMESTAMP", "Alarm Description"`
+
+**AUDIT DATA FORMAT**
+
+`"TIMESTAMP", "User Group", "Value Before", "Value After"`
