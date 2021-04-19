@@ -36,3 +36,5 @@ Production data has three types of records which will be sent to the cloud and f
 `"TIMESTAMP", "User Group", "Value Before", "Value After"`
 
 Number of files for production data will be discussed with Rui. We can have one composite file where all three types of production data is added, or we can have one file for each of the data types. In either case, the data source folder will be the same for Production and Mi Weigh data. As mentioned above, same pipeline will be used and if it caused performance issues, separate pipelines can be used with different source folders.
+
+_It was also discussed that each new insert operation will be made into the new file. Therefore, the ingestion pointer will be kept at the beginning of the file. This will be discussed with Rui further, does it mean we will have a file per minute for Mi Weigh data or we will be accumulating the data of last 10-15 minutes and writing it as one insert operation?_
