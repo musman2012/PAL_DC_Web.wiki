@@ -1,5 +1,5 @@
 # Data Format - How data would be read from the IoT Devices
-Each of the data types (Mi Weigh, Production, Engineering) will have its own format and data transfer layer will expect the data to be written in a specific format which will be described below. All the data source files **MUST** have .log as their extension. For this iteration, all the data files will be in the same directory C:/Data/ and data parser will parse the number of attributes to see which type of data it is. In later stages, a better (but complex) strategy could be used in which separate pipelines are defined for each data types and different source directories could be defined for each data.
+Each of the data types (Mi Weigh, Production, Engineering) will have its own format and data transfer layer will expect the data to be written in a specific format which will be described below. All the data source files **MUST** have .log as their extension. For this iteration, all the data files will be in the same directory C:/Data/ and data parser will parse the number of attributes to see which type of data it is. If this caused any performance issues, in later stages, a better (but complex) strategy could be used in which separate pipelines are defined for each data types and different source directories could be defined for each data.
 
 ## Mi Weigh Data
 **Data Source Directory: C:/Data/**
@@ -9,15 +9,15 @@ Mi Weigh data have three major events which are being logged (e.g. START, END, S
 
 **START TRANSACTION FORMAT**
 
-`"TIMESTAMP",	"Machine_ID", "FLAG",	"Batch_ID",	"Line",	"Batch_Number",	"Recipe", "Set_Point",	"Tolerance", "Speed",	"e", "T1SP", "Prd_Cost",	"Lbr_Cost",	"Extr_Cost",	"Operator_Qt", "Scale_Qt", "Batch_Qt",	"Line_Leader"`
+`"TIMESTAMP",	"Machine_ID", "FLAG",	"Batch_ID", "Line", "Batch_Number", "Recipe", "Set_Point", "Tolerance", "Speed", "e", "T1SP", "Prd_Cost",	"Lbr_Cost", "Extr_Cost", "Operator_Qt", "Scale_Qt", "Batch_Qt",	"Line_Leader"`
 
 **END TRANSACTION FORMAT**
 
-`"TIMESTAMP",	"Machine_ID", "FLAG",	"Batch_ID", "Line",	"Recipe", "Total_Packs",	"Total_Wght",	"Total_GA", "Avg_Speed", "KPI", "Avg_Wght",	"AvT1",	"Run_Time",	"Pause_Time",	"Prd_Cost",	"Ga_Cost",	"Lbr_Cost",	"Extr_Cost",	"Total_Cost",	"Pack_Cost", "Line_Leader"`
+`"TIMESTAMP", "Machine_ID", "FLAG", "Batch_ID", "Line",	"Recipe", "Total_Packs", "Total_Wght",	"Total_GA", "Avg_Speed", "KPI", "Avg_Wght",	"AvT1",	"Run_Time", "Pause_Time", "Prd_Cost", "Ga_Cost", "Lbr_Cost", "Extr_Cost", "Total_Cost",	"Pack_Cost", "Line_Leader"`
 
 **SCALE TRANSACTION FORMAT**
 
-`"TIMESTAMP",	"Machine_ID", "FLAG",	"Batch_ID",	"Scale",	"Op_Name",	"Set_Point", "Avg_Wght", "PPM",	"T1PPM"`
+`"TIMESTAMP", "Machine_ID", "FLAG", "Batch_ID",	"Scale", "Op_Name", "Set_Point", "Avg_Wght", "PPM", "T1PPM"`
 
 ## Production Data
 
@@ -25,7 +25,7 @@ Production data has three types of records which will be sent to the cloud and f
 
 **MACHINE PRODUCTION DATA FORMAT**
 
-`"TIMESTAMP",	"Serial_Num", "User",	"Product",	"Recipe", "Tool",	"Cycles",	"Total_Packs", "Run_Time", "Idle_Time", "Alarm_Time",	"Next_Machine",	"Printer"`
+`"TIMESTAMP", "Serial_Num", "User", "Product", "Recipe", "Tool", "Cycles", "Total_Packs", "Run_Time", "Idle_Time", "Alarm_Time", "Next_Machine",	"Printer"`
 
 **ALARM DATA FORMAT**
 
@@ -34,3 +34,5 @@ Production data has three types of records which will be sent to the cloud and f
 **AUDIT DATA FORMAT**
 
 `"TIMESTAMP", "User Group", "Value Before", "Value After"`
+
+Number of files for production data will be discussed with Rui. We can have one composite file where all three types of production data is added, or we can have one file for each of the data types. In either case, the data source folder will be the same for Production and Mi Weigh data. As mentioned above, same pipeline will be used and if it caused performance issues, separate pipelines can be used with different source folders.
