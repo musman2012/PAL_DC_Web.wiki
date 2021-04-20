@@ -6,8 +6,12 @@ The UI component of the system will be used by line managers and technicians of 
 * Only the concerned department is able to access the data (technicians should only be having access to engineering data)
 * Site based access must be enforced with PAL being able to access customers’ engineering data as well
 
-## Use-cases of data analysis
+## Use-cases of data analysis (Mi Weigh Dashboard)
 * Upon log-in to the system, only the details relevant to the user must be displayed
 * The users should be able set a data-range which they want to further explore
-* An aggregated data visualization displaying batches overview with respect to recipes and lines
-* The users should be able to access the data of every batch and its production speed
+* An aggregated data visualization (a pie-chart) displaying number of packs produced with respect to recipes
+* An aggregated data visualization (a pie-chart) displaying number of packs produced with respect to lines
+* A table showing number of packs produced in each production line
+* A clickable list of batches in the timeframe selected on the start
+* Upon selection of a specific batch from this list, the user should be able to drilldown to the detailed view of that batch
+* The detailed view of batch should have graphs showing batch production speed (number of packs per minute), and average weight
