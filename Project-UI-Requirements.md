@@ -1,4 +1,4 @@
-# Project UI Requirements
+
 A user interface (UI) component of the system must be delivered (preferably web based) which enables the users to interact with their data. 
 
 ## Users of the system - Access control
