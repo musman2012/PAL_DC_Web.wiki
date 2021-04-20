@@ -15,3 +15,5 @@ The UI component of the system will be used by line managers and technicians of 
 * A clickable list of batches in the timeframe selected on the start
 * Upon selection of a specific batch from this list, the user should be able to drilldown to the detailed view of that batch
 * The detailed view of batch should have graphs showing batch production speed (number of packs per minute), and average weight
+* A graph showing speed of packs production w.r.t the line leaders
+* There should be a button allowing the user to generate batch production report in a pre-defined format
