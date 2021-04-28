@@ -13,7 +13,7 @@ Mi Weigh data have three major events which are being logged (e.g. START, END, S
 
 **END TRANSACTION FORMAT**
 
-`"TIMESTAMP", "Machine_ID", "FLAG", "Batch_ID", "Line",	"Recipe", "Total_Packs", "Total_Wght",	"Total_GA", "Avg_Speed", "KPI", "Avg_Wght",	"AvT1",	"Run_Time", "Pause_Time", "Prd_Cost", "Ga_Cost", "Lbr_Cost", "Extr_Cost", "Total_Cost",	"Pack_Cost", "Line_Leader"`
+`"TIMESTAMP",	"Machine_ID", "FLAG",	"Batch_ID", "Line",	"Recipe", "Total_Packs",	"Aggregated_Wght",	"Total_GA", "Avg_Speed", "KPI", "Avg_Wght_End",	"AvT1",	"Run_Time",	"Pause_Time",	"Prd_Cost_End",	"Ga_Cost",	"Lbr_Cost",	"Extr_Cost_End",	"Total_Cost",	"Pack_Cost", "Line_Leader"`
 
 **SCALE TRANSACTION FORMAT**
 
@@ -25,15 +25,15 @@ Production data has three types of records which will be sent to the cloud and f
 
 **MACHINE PRODUCTION DATA FORMAT**
 
-`"TIMESTAMP", "Serial_Num", "User", "Product", "Recipe", "Tool", "Cycles", "Total_Packs", "Run_Time", "Idle_Time", "Alarm_Time", "Next_Machine",	"Printer"`
+`"TIMESTAMP",	"Machine_ID", "FLAG", "User", "Product", "Recipe", "Tool", "Cycles", "Total_Packs_Prod", "Run_Time_Prod", "Idle_Time_Prod", "Alarm_Time",	"Next_Machine",	"Printer"`
 
 **ALARM DATA FORMAT**
 
-`"TIMESTAMP", "Alarm Description"`
+`"TIMESTAMP",	"Machine_ID", "FLAG", "Alarm Description"`
 
 **AUDIT DATA FORMAT**
 
-`"TIMESTAMP", "User Group", "Value Before", "Value After"`
+`"TIMESTAMP",	"Machine_ID", "FLAG", "User Group", "Description", "Value Before", "Value After"`
 
 Number of files for production data will be discussed with Rui. We can have one composite file where all three types of production data is added, or we can have one file for each of the data types. In either case, the data source folder will be the same for Production and Mi Weigh data. As mentioned above, same pipeline will be used and if it caused performance issues, separate pipelines can be used with different source folders.
 
