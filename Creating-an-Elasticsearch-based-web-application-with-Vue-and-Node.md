@@ -85,4 +85,4 @@ app.get('/search', function (req, res){
 })
 ```
 
-Most of the learning part [would be focusing on Vue](https://vuejs.org/v2/guide/) and Elasticsearch libraries (express, body-parser, elasticsearch).
+Most of the learning part [would be focusing on Vue](https://vuejs.org/v2/guide/) and Elasticsearch libraries ([express](https://expressjs.com/), [body-parser](https://www.npmjs.com/package/body-parser), (elasticsearch)[https://www.npmjs.com/package/@elastic/elasticsearch]).
