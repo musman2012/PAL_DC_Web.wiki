@@ -85,4 +85,4 @@ app.get('/search', function (req, res){
 })
 ```
 
-Most of the learning part would be focusing on Vue and elasticsearch libraries.
+Most of the learning part [would be focusing on Vue](https://vuejs.org/v2/guide/) and elasticsearch libraries.
