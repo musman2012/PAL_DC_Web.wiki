@@ -44,11 +44,11 @@ Vue.js is mostly being used to make our web pages more interactive, whereas Node
 This further calls Javascript (Vue) code in the same file:
 
 ```
-``methods: {``
-        ``// make an axios request to the server with the current search query``
-        ``// here we are calling search function for our app listening at 3001, route for /search is defined in index.js``
-        ``search: function() {``
-            ``axios.get("http://18.135.118.116:3001/search?q=" + this.query)``
+methods: {
+        // make an axios request to the server with the current search query
+        // here we are calling search function for our app listening at 3001, route for /search is defined in index.js
+        search: function() {
+            axios.get("http://18.135.118.116:3001/search?q=" + this.query)
                 .then(response => {
                     this.results = response.data;
 
