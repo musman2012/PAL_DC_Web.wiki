@@ -7,31 +7,35 @@ Each of the data types (Mi Weigh, Production, Engineering) will have its own for
 ### **Data Format:**
 Mi Weigh data have three major events which are being logged (e.g. START, END, SCALE). Each of these events will have its own format as described below:
 
-**START TRANSACTION FORMAT**
+**START TRANSACTION FORMAT (FLAG = START)**
 
 `"TIMESTAMP",	"Machine_ID", "FLAG",	"Batch_ID", "Line", "Batch_Number", "Recipe", "Set_Point", "Tolerance", "Speed", "e", "T1SP", "Prd_Cost",	"Lbr_Cost", "Extr_Cost", "Operator_Qt", "Scale_Qt", "Batch_Qt",	"Line_Leader"`
 
-**END TRANSACTION FORMAT**
+**END TRANSACTION FORMAT (FLAG = END)**
 
 `"TIMESTAMP",	"Machine_ID", "FLAG",	"Batch_ID", "Line",	"Recipe", "Total_Packs",	"Aggregated_Wght",	"Total_GA", "Avg_Speed", "KPI", "Avg_Wght_End",	"AvT1",	"Run_Time",	"Pause_Time",	"Prd_Cost_End",	"Ga_Cost",	"Lbr_Cost",	"Extr_Cost_End",	"Total_Cost",	"Pack_Cost", "Line_Leader"`
 
-**SCALE TRANSACTION FORMAT**
+**SCALE TRANSACTION FORMAT (FLAG = SCALE)**
 
 `"TIMESTAMP", "Machine_ID", "FLAG", "Batch_ID",	"Scale", "Op_Name", "Set_Point", "Avg_Wght", "PPM", "T1PPM"`
+
+**SCALE AGGREGATED TRANSACTION FORMAT (FLAG = SC_AG)**
+
+`"TIMESTAMP", "Machine_ID", "FLAG", "Batch_ID", "PPM_AG"`
 
 ## Production Data
 
 Production data has three types of records which will be sent to the cloud and following would be the format of them:
 
-**MACHINE PRODUCTION DATA FORMAT**
+**MACHINE PRODUCTION DATA FORMAT (FLAG = PROD)**
 
 `"TIMESTAMP",	"Machine_ID", "FLAG", "User", "Product", "Recipe", "Tool", "Cycles", "Total_Packs_Prod", "Run_Time_Prod", "Idle_Time_Prod", "Alarm_Time",	"Next_Machine",	"Printer"`
 
-**ALARM DATA FORMAT**
+**ALARM DATA FORMAT (FLAG = ALARM)**
 
 `"TIMESTAMP",	"Machine_ID", "FLAG", "Alarm Description"`
 
-**AUDIT DATA FORMAT**
+**AUDIT DATA FORMAT (FLAG = AUDIT)**
 
 `"TIMESTAMP",	"Machine_ID", "FLAG", "User Group", "Description", "Value Before", "Value After"`
 
