@@ -17,7 +17,7 @@ Mi Weigh data have three major events which are being logged (e.g. START, END, S
 
 **SCALE TRANSACTION FORMAT (FLAG = SCALE)**
 
-`"TIMESTAMP", "Machine_ID", "FLAG", "Batch_ID",	"Scale", "Op_Name", "Set_Point", "Avg_Wght", "PPM", "T1PPM"`
+`"TIMESTAMP", "Machine_ID", "FLAG", "Batch_ID",	"Scale", "Op_Name", "Set_Point", "Avg_Wght", "Avg_Speed", "PPM", "T1PPM"`
 
 **SCALE AGGREGATED TRANSACTION FORMAT (FLAG = SC_AG)**
 
