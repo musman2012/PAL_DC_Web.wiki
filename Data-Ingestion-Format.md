@@ -1,4 +1,4 @@
-# Data Format - How data would be read from the IoT Gateways
+# Data Format - How data would be read from the IoT Gateways 
 Each of the data types (Mi Weigh, Production, Engineering) will have its own format and data transfer layer will expect the data to be written in a specific format which will be described below. All the data source files **MUST** have .log as their extension. For this iteration, all the data files will be in the same directory C:/Data/ and data parser will parse the number of attributes to see which type of data it is. If this caused any performance issues, in later stages, a better (but complex) strategy could be used in which separate pipelines are defined for each data types and different source directories could be defined for each data.
 
 ## Mi Weigh Data
@@ -42,3 +42,31 @@ Production data has three types of records which will be sent to the cloud and f
 Number of files for production data will be discussed with Rui. We can have one composite file where all three types of production data is added, or we can have one file for each of the data types. In either case, the data source folder will be the same for Production and Mi Weigh data. As mentioned above, same pipeline will be used and if it caused performance issues, separate pipelines can be used with different source folders.
 
 _It was also discussed that each new insert operation will be made into the new file. Therefore, the ingestion pointer will be kept at the beginning of the file. This will be discussed with Rui further, does it mean we will have a file per minute for Mi Weigh data or we will be accumulating the data of last 10-15 minutes and writing it as one insert operation?_
+
+
+***
+
+## Engineering Data
+**Data Source Directory: C:/Data/**
+
+### **Data Format:**
+As a starting point, Engineering data for Seal Station has three major data types: 
+1. AlarmServer
+2. SealTorque
+3. Temp
+
+Initially, we will work on shipping this data to the cloud and will move on to the data format updates and remaining required types in next iterations.
+
+**AlarmServer (FLAG = ENG_ALARM)**
+
+`"Text", "Dynamic_Values", "FLAG", "Alarm_ID", "Alarm_Event_Type", "Alarm_Item_Name", "Alarm_Item_Display_Name", "State", "Count", "Acknowledge_Time", "In_Active_Time", "Normal_Time", "Active_Time"`
+
+**SealTorque (FLAG = ENG_Torque)**
+
+`"TIMESTAMP", "___", "FLAG", "ID", "Up_Torque", "Seal_Torque", "Dw_Torque"`
+
+**Temperature (FLAG = ENG_Temp)**
+
+`"TIMESTAMP", "ID", "FLAG", "Temp_M1", "Temp_M2", "Temp_M3", "Temp_M4", "Temp_M5", "Temp_M6"`
+
+***
