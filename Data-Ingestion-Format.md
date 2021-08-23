@@ -59,14 +59,14 @@ Initially, we will work on shipping this data to the cloud and will move on to t
 
 **AlarmServer (FLAG = ENG_ALARM)**
 
-`"Text", "Dynamic_Values", "FLAG", "Alarm_ID", "Alarm_Event_Type", "Alarm_Item_Name", "Alarm_Item_Display_Name", "State", "Count", "Acknowledge_Time", "In_Active_Time", "Normal_Time", "Active_Time"`
+`"TIMESTAMP", "Machine_ID", "FLAG", "Alarm_Text", "Group"`
 
 **SealTorque (FLAG = ENG_Torque)**
 
-`"TIMESTAMP", "___", "FLAG", "ID", "Up_Torque", "Seal_Torque", "Dw_Torque"`
+`"TIMESTAMP", "Machine_ID", "FLAG", "ID", "Up_Torque", "Seal_Torque", "Dw_Torque"`
 
 **Temperature (FLAG = ENG_Temp)**
 
-`"TIMESTAMP", "ID", "FLAG", "Temp_M1", "Temp_M2", "Temp_M3", "Temp_M4", "Temp_M5", "Temp_M6"`
+`"TIMESTAMP", "Machine_ID", "FLAG", "Temp_M1", "Temp_M2", "Temp_M3", "Temp_M4", "Temp_M5", "Temp_M6"`
 
 ***
