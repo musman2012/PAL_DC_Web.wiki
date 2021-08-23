@@ -33,7 +33,7 @@ Production data has three types of records which will be sent to the cloud and f
 
 **ALARM DATA FORMAT (FLAG = ALARM)**
 
-`"TIMESTAMP",	"Machine_ID", "FLAG", "Alarm Description"`
+`"TIMESTAMP",	"Machine_ID", "FLAG", "Alarm_Desc"`
 
 **AUDIT DATA FORMAT (FLAG = AUDIT)**
 
