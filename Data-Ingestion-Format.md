@@ -65,7 +65,7 @@ Initially, we will work on shipping this data to the cloud and will move on to t
 
 `"TIMESTAMP", "Machine_ID", "FLAG", "Up_Torque", "Seal_Torque", "Dw_Torque"`
 
-**Temperature (FLAG = ENG_Temp)**
+**Temperature (FLAG = ENG_TEMP)**
 
 `"TIMESTAMP", "Machine_ID", "FLAG", "Temp_M1", "Temp_M2", "Temp_M3", "Temp_M4", "Temp_M5", "Temp_M6"`
 
