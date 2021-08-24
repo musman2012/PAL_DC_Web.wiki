@@ -61,9 +61,9 @@ Initially, we will work on shipping this data to the cloud and will move on to t
 
 `"TIMESTAMP", "Machine_ID", "FLAG", "Alarm_Text", "Group"`
 
-**SealTorque (FLAG = ENG_Torque)**
+**SealTorque (FLAG = ENG_TORQUE)**
 
-`"TIMESTAMP", "Machine_ID", "FLAG", "ID", "Up_Torque", "Seal_Torque", "Dw_Torque"`
+`"TIMESTAMP", "Machine_ID", "FLAG", "Up_Torque", "Seal_Torque", "Dw_Torque"`
 
 **Temperature (FLAG = ENG_Temp)**
 
