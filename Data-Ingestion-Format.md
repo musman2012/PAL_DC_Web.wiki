@@ -67,6 +67,6 @@ Initially, we will work on shipping this data to the cloud and will move on to t
 
 **Temperature (FLAG = ENG_TEMP)**
 
-`"TIMESTAMP", "Machine_ID", "FLAG", "Temp_M1", "Temp_M2", "Temp_M3", "Temp_M4", "Temp_M5", "Temp_M6"`
+`"TIMESTAMP", "Machine_ID", "FLAG", "M1", "M2", "M3", "M4", "M5", "M6", "C1", "C2", "C3", "C4"`
 
 ***
