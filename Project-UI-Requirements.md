@@ -9,8 +9,8 @@ The UI component of the system will be used by line managers and technicians of 
 ## Use-cases of data analysis (Mi Weigh Dashboard)
 * Upon log-in to the system, only the details relevant to the user must be displayed
 * The users should be able set a data-range which they want to further explore
-* An aggregated data visualization (a pie-chart) displaying number of packs produced with respect to recipes
-* An aggregated data visualization (a pie-chart) displaying number of packs produced with respect to lines
+* An aggregated data visualization displaying number of packs produced with respect to recipes
+* An aggregated data visualization displaying number of packs produced with respect to lines
 * A table showing number of packs produced in each production line
 * A clickable list of batches in the timeframe selected on the start
 * Upon selection of a specific batch from this list, the user should be able to drilldown to the detailed view of that batch
