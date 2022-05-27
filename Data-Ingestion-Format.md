@@ -21,7 +21,9 @@ Mi Weigh data have three major events which are being logged (e.g. START, END, S
 
 **SCALE AGGREGATED TRANSACTION FORMAT (FLAG = SC_AG)**
 
-`"TIMESTAMP", "Machine_ID", "FLAG", "Batch_ID", "PPM_AG", ["KPI"], ["GA"]`
+`"TIMESTAMP", "Machine_ID", "FLAG", "Batch_ID", "PPM", "Avg_Speed", "Set_Point", "Avg_Wght", "KPI", "GA"`
+
+- In the above transaction, PPM is the sum of PPMs for that minute whereas Avg_Speed is the average.
 
 ## Production Data
 
