@@ -1,5 +1,5 @@
 ### Preparing the Configuration file for release
-The current version of configuration file is fully synced with the format provided in Wiki page and with the data sample we have
+The current version of configuration file ([commit](https://github.com/musman2012/PAL_DC_Web/commit/bab73f77ac9e85a21a21816d8a668f54c044e32f)) is fully synced with the format provided in Wiki page and with the data sample we have
 [QuickTestSample.log](https://github.com/musman2012/PAL_DC_Web/files/8806974/QuickTestSample.log)
 
 Before using this configuration file at the client's machine, one change needs to be made at line 16:
