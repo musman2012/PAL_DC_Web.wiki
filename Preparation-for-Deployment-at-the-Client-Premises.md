@@ -1,6 +1,6 @@
 ### Preparing the Configuration file for release
 The current version of configuration file ([commit](https://github.com/musman2012/PAL_DC_Web/commit/bab73f77ac9e85a21a21816d8a668f54c044e32f)) is fully synced with the format provided in Wiki page and with the data sample we have
-[QuickTestSample.log](https://github.com/musman2012/PAL_DC_Web/files/8806974/QuickTestSample.log). [This version](https://raw.githubusercontent.com/musman2012/PAL_DC_Web/bab73f77ac9e85a21a21816d8a668f54c044e32f/Logstash_conf_datasets/logstash-release-mw.conf) of configuration file is tested against the data mentioned earlier.
+[QuickTestSample.log](https://github.com/musman2012/PAL_DC_Web/files/8806974/QuickTestSample.log). [This version](https://raw.githubusercontent.com/musman2012/PAL_DC_Web/bab73f77ac9e85a21a21816d8a668f54c044e32f/Logstash_conf_datasets/logstash-release-mw.conf) of configuration file is tested against the data mentioned earlier. One way to start preparing config file for client could be to download this configuration file and try testing it on the minimal data on the client's device before ingesting the real data.
 
 Before using this configuration file at the client's machine, one change needs to be made at line 16:
 ```
