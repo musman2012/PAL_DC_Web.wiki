@@ -23,7 +23,7 @@ Before using this configuration file at the client's machine, one change needs t
 Steps written here
 
 ### Creating the S3 bucket
-Every client will have its own bucket which will be used for saving the recipe configurations for that client. These configurations will be synced with the client's device's folder using a script running within the device. The name of this bucket will be used (and will be updated for every client) in the script for calling the right bucket. 
+Every client will have its own bucket which will be used for saving the recipe configurations for that client. These configurations will be synced with the client's device's folder using a script running within the device. The name of this bucket will be used (and will be updated for every client) in the script for calling the right bucket. For the release, we will only have one client (client1) and its bucket name is (mw-pal-client1) which is already created.
 
 ## Data Sync Layer
 Data sync layer is responsible for getting the updated configuration files (only recipe list initially) from the server (S3 bucket) and saving it to a dedicated folder in the gateway device. 
@@ -50,6 +50,7 @@ region = eu-west-2
 ```
 ### Configuring Batch File
 
+Batch file is also added to the Sync Layer folder in the gateway software package provided (Gateway_Software/Data_Sync_Layer) and named as S3Backup.bat. This can also be found in [One drive shared folder](https://packagingautomationltd-my.sharepoint.com/:f:/g/personal/muhammad_usman_pal_co_uk/EkJziqkkOJlMqmEO-k0Fq5ABynSt98yPjQecZxttWjJAKA?e=vdOa7S). Following steps will be done on batch file for setting it up for the particular client.
 1. Right click on S3Backup.bat and click on Edit. Once the file is opened, update line 2 <ADD CLIENT ID HERE> with the client id. 
 Note: For the MVP, we only have two sites to cater, i.e. PA and one of their clients. Therefore fixed config files will be given with their bucket name already added (mw_pal_pal & mw_pal_client1)
 2. (Optional step) If you want to configure where the synced files should be saved in gateway device, update line 3 variable value with the desired path.
