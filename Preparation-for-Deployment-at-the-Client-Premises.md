@@ -1,3 +1,8 @@
+There are currently two main components of gateway software which are set for deployment:
+1. Data Transfer Layer (Logstash setup + Configuration File setup + Java)
+2. Data Sync Layer (Batch File + AWS CLI)
+
+## Data Transfer Layer
 ### Preparing the Configuration file for release
 The current version of configuration file ([commit](https://github.com/musman2012/PAL_DC_Web/commit/bab73f77ac9e85a21a21816d8a668f54c044e32f)) is fully synced with the format provided in Wiki page and with the data sample we have
 [QuickTestSample.log](https://github.com/musman2012/PAL_DC_Web/files/8806974/QuickTestSample.log). [This version](https://raw.githubusercontent.com/musman2012/PAL_DC_Web/bab73f77ac9e85a21a21816d8a668f54c044e32f/Logstash_conf_datasets/logstash-release-mw.conf) of configuration file is tested against the data mentioned earlier. One way to start preparing config file for client could be to download this configuration file and try testing it on the minimal data on the client's device before ingesting the real data.
@@ -20,6 +25,50 @@ Steps written here
 ### Creating the S3 bucket
 Every client will have its own bucket which will be used for saving the recipe configurations for that client. These configurations will be synced with the client's device's folder using a script running within the device. The name of this bucket will be used (and will be updated for every client) in the script for calling the right bucket. 
 
-### S3 Syncer Setup
-Updating the configuration to call the right bucket and running it.
+## Data Sync Layer
+Data sync layer is responsible for getting the updated configuration files (only recipe list initially) from the server (S3 bucket) and saving it to a dedicated folder in the gateway device. 
 
+### Data Sync Layer Setup
+Setting up the data sync layer will require following four steps to take:
+1. Installing AWS CLI in gateway device
+2. Setting AWS Credentials
+3. Configuring Batch File
+4. Running Batch File in the scheduler
+
+#### Installing AWS CLI in gateway device
+AWS CLI installation file will be in the installation package (Gateway_Software/Data_Sync_Layer) named as ‘AWSCLI64PY3.msi’ which should be used to install the AWS CLI. [This installer](https://packagingautomationltd-my.sharepoint.com/:u:/g/personal/muhammad_usman_pal_co_uk/Ef8GjsSPhzdKky0IUi-o9IoBYfatb1BWiGrctXfFMZSK3A?e=xHacxW) can also be found at Package Automation OneDrive folder.
+To test the installation, use aws --version command.
+If you are unable to find the program, you might have to [add AWS CLI to your path](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-path.html).
+
+#### Set AWS Credentials
+There is a .aws (Gateway_Software/Data_Sync_Layer/.aws) folder provided with the package and can also be found in [shared drive folder](https://packagingautomationltd-my.sharepoint.com/:f:/g/personal/muhammad_usman_pal_co_uk/EkJziqkkOJlMqmEO-k0Fq5ABynSt98yPjQecZxttWjJAKA?e=vdOa7S). Save it to the user folder which you want to use for running this component (IoT user is being used in our case).
+Alternatively, use the command line (aws configure) to set the following credentials:
+```
+aws_access_key_id = AKIA57TKTI7LNIYHCW4Q
+aws_secret_access_key = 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
+region = eu-west-2
+```
+### Configuring Batch File
+
+1. Right click on S3Backup.bat and click on Edit. Once the file is opened, update line 2 <ADD CLIENT ID HERE> with the client id. 
+Note: For the MVP, we only have two sites to cater, i.e. PA and one of their clients. Therefore fixed config files will be given with their bucket name already added (mw_pal_pal & mw_pal_client1)
+2. (Optional step) If you want to configure where the synced files should be saved in gateway device, update line 3 variable value with the desired path.
+3. (Testing step) Double click on the batch file to run it, go to the synced directory. There should be some dummy files being saved there.
+
+### Run Batch File in the scheduler
+Once everything is setup, the last step is to run this batch file in a scheduler where it keeps running every 5 minutes. To do this, go to start and search for ‘Task Scheduler’. Run this Task Scheduler as an Administrator.
+Click on ‘Create Task’ and a window for configuration will be opened. Give your task a name, click on Change User or Group button to select IoT User. Select ‘Run whether user is logged on or not’, check ‘Run with highest privileges’ and in the dropdown select Configure for Windows 10. Your general tab settings will look like following:
+
+![image](https://user-images.githubusercontent.com/13793790/171642067-21b18d7e-853a-4cff-a891-dd555f3e1d99.png)
+
+Click on Triggers tab, click on New to add a new trigger. Keep the start time almost 5 minute after the current time. Select Repeat Task Every: 5 Minutes for a duration of: Indefinitely. Check ‘Enabled’ Tick-box if not already checked. New Trigger settings should look like this:
+
+![image](https://user-images.githubusercontent.com/13793790/171642137-f6cbc7ab-5826-432f-a8fd-c59408d16257.png)
+
+
+Click on OK to add the trigger.
+Select Actions tab and add a new action. Click on Browse and browse to the batch file edited in the previous step. 
+
+![image](https://user-images.githubusercontent.com/13793790/171642233-a45428b9-6d56-4f9e-9858-8e37245e504a.png)
+ 
+In conditions tab, deselect ‘Start the task only if the computer is on AC Power’. And click on OK.
