@@ -16,6 +16,17 @@ Before using this configuration file at the client's machine, one change needs t
 
 `pal123` at the end of line needs to be changed with the client ID and the same ID would be used in S3 bucket created for that client which was generated while creating the client in dashboard. [This Trello card](https://trello.com/c/35NjULqa/71-config-file-finalizing) contains the details about configuration file preparation for deployment. 
 
+### Running Logstash as a Service
+We need to have NSSM to enable the Logstash run as a service. Once we have NSSM (added to package), copy nssm.exe to bin folder in Logstash and run the following command.
+
+```
+ .\bin\nssm.exe install logstash
+```
+
+![image](https://user-images.githubusercontent.com/13793790/172181064-d97caffa-f807-45c3-a9f2-3fec2f83752d.png) 
+
+
+<img src="https://user-images.githubusercontent.com/13793790/172180864-e1853d67-8cc3-4483-9dde-30f05452a655.png" width="450" height="160">
 
 > Item to do: How the client id is generated and at what other places it is being used.
 
