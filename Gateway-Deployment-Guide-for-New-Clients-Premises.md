@@ -3,18 +3,27 @@ There are currently two main components of gateway software which are set for de
 2. Data Sync Layer (Batch File + AWS CLI)
 
 ## Data Transfer Layer
-### Preparing the Configuration file for release
-The current version of configuration file ([commit](https://github.com/musman2012/PAL_DC_Web/commit/bab73f77ac9e85a21a21816d8a668f54c044e32f)) is fully synced with the format provided in Wiki page and with the data sample we have
-[QuickTestSample.log](https://github.com/musman2012/PAL_DC_Web/files/8806974/QuickTestSample.log). [This version](https://raw.githubusercontent.com/musman2012/PAL_DC_Web/bab73f77ac9e85a21a21816d8a668f54c044e32f/Logstash_conf_datasets/logstash-release-mw.conf) of configuration file is tested against the data mentioned earlier. One way to start preparing config file for client could be to download this configuration file and try testing it on the minimal data on the client's device before ingesting the real data.
+Data transfer layer setup consists of three key steps:
+1. Installing Java in the machine
+3. Preparing the Configuration file
+4. Running Logstash as a service
 
-Before using this configuration file at the client's machine, one change needs to be made at line 16:
+### Installing Java in the machine
+Java installer is provided in the shared zip folder and can be found on the path [Gateway_Software\Data_Transfer_Layer](https://packagingautomationltd-my.sharepoint.com/:f:/g/personal/muhammad_usman_pal_co_uk/Ev7YFG-_tTlEjNlu3pPGPaYB1JALj668A0pyd_7ibtC8fQ?e=jN8B44) with the name JavaSetup8u281.exe. Running this installer will setup Java in the machine.
+
+### Preparing the Configuration file for release
+The configuration file syncs the data transfer layer with our requirements of the data. This configuration file can be found at the path Gateway_Software\Data_Transfer_Layer\logstash\logstash-release-mw.conf 
+The provided configuration file is already setup for the first client release. Setting up configuration file at this point of time only involves one step in which one change needs to be made at line 16:
 ```
   mutate {
       add_field => { "[@metadata][mw_index]" => "dev-mw-pal123" }
   }
 ```
 
-`pal123` at the end of line needs to be changed with the client ID and the same ID would be used in S3 bucket created for that client which was generated while creating the client in dashboard. [This Trello card](https://trello.com/c/35NjULqa/71-config-file-finalizing) contains the details about configuration file preparation for deployment. 
+`pal123` at the end of line needs to be changed with the client ID (this is already replaced with **client1** which is ID of our first client) and the same ID would be used in S3 bucket created for that client which was generated while creating the client in dashboard. [This Trello card](https://trello.com/c/35NjULqa/71-config-file-finalizing) contains the details about configuration file preparation for deployment. 
+
+Note: The current version of configuration file ([commit](https://github.com/musman2012/PAL_DC_Web/commit/bab73f77ac9e85a21a21816d8a668f54c044e32f)) is fully synced with the format provided in Wiki page and with the data sample we have
+[QuickTestSample.log](https://github.com/musman2012/PAL_DC_Web/files/8806974/QuickTestSample.log). [This version](https://raw.githubusercontent.com/musman2012/PAL_DC_Web/bab73f77ac9e85a21a21816d8a668f54c044e32f/Logstash_conf_datasets/logstash-release-mw.conf) of configuration file is tested against the data mentioned earlier. One way to start preparing config file for client could be to download this configuration file and try testing it on the minimal data on the client's device before ingesting the real data.
 
 ### Running Logstash as a Service
 We need to have NSSM to enable the Logstash run as a service. Once we have NSSM (added to package), copy nssm.exe to bin folder in Logstash and run the following command.
