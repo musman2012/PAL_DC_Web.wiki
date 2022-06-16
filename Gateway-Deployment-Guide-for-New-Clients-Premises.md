@@ -1,6 +1,6 @@
-There are currently two main components of gateway software which are set for deployment:
-1. Data Transfer Layer (Logstash setup + Configuration File setup + Java)
-2. Data Sync Layer (Batch File + AWS CLI)
+There are currently two main components of gateway software which are set for deployment and can be found at [shared drive as zip folder](https://packagingautomationltd-my.sharepoint.com/:u:/g/personal/muhammad_usman_pal_co_uk/EabO6xa9hl1Ikxbj3PDfCPgBJY0olHWD9pSOPoZiXvkLIw?e=fUfdF9):
+1. Data Transfer Layer (Logstash folder + Java installer)
+2. Data Sync Layer (Batch File + AWS CLI Installer + .aws folder)
 
 ## Data Transfer Layer
 Data transfer layer setup consists of three key steps:
