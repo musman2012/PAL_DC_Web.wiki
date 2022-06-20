@@ -25,6 +25,15 @@ Mi Weigh data have three major events which are being logged (e.g. START, END, S
 
 - In the above transaction, PPM is the sum of PPMs for that minute whereas Avg_Speed is the average.
 
+**Check Weigher TRANSACTION FORMAT (FLAG = CHK_WER)**
+
+This is an optional transaction made after every batch. The data of this transaction is used in the report but it is necessary to notice that this transaction **will not** be ingested for every batch.
+
+`"TIMESTAMP", "Machine_ID", "FLAG", "Batch_ID", "Network_Node", "Program_Number", "Program_Name", "Mode", "Target_Weight", "HiHi_Limit", "Hi_Limit", "Low_Limit", "LoLo_Limit", "Tare_Weight", "Dynamic_Comp", "Limit2", "Limit3", "T1T2", "HiHi_Number", "Over_Number", "Accept_Number", "Under_Number", "LoLo_Number", "PassNumber", "Metal_Number", "Abnormal_Number", "External_Number", "Ex_Metal_Number", "Total_Number", "T1T2_Number", "LoLimit3_Number", "Limit3_2_Number", "Limit2_Hi_Number", "Average_Weight", "Standard_Deviation", "Total_Weight", "Max_Weight", "Min_Weight", "Range", "Total_Weight_All", "Nominal_Weight", "Shift_Weight", "T1", "T2", "Nominal_Speed", "CP", "CPK"`
+
+
+
+
 ## Production Data
 
 Production data has three types of records which will be sent to the cloud and following would be the format of them:
