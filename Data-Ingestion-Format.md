@@ -9,11 +9,11 @@ Mi Weigh data have three major events which are being logged (e.g. START, END, S
 
 **START TRANSACTION FORMAT (FLAG = START)**
 
-`"TIMESTAMP",	"Machine_ID", "FLAG",	"Batch_ID", "Line", "Batch_Number", "Recipe", "Set_Point", "Tolerance", "Speed", "e", "T1SP", "Prd_Cost",	"Lbr_Cost", "Extr_Cost", "Operator_Qt", "Scale_Qt", "Batch_Qt",	"Line_Leader"`
+`"TIMESTAMP",	"Machine_ID", "FLAG",	"Batch_ID", "Line", "Batch_Number", "Recipe", "Set_Point", "Tolerance", "Speed", "e", "T1SP", "Prd_Cost",	"Lbr_Cost", "Extr_Cost", "Operator_Qt", "Scale_Qt", "Batch_Qt",	"Line_Leader", "Tare"`
 
 **END TRANSACTION FORMAT (FLAG = END)**
 
-`"TIMESTAMP",	"Machine_ID", "FLAG",	"Batch_ID", "Line",	"Recipe", "Total_Packs",	"Aggregated_Wght",	"Total_GA", "Avg_Speed", "KPI", "Avg_Wght_End",	"AvT1",	"Run_Time",	"Pause_Time",	"Prd_Cost_End",	"Ga_Cost",	"Lbr_Cost",	"Extr_Cost_End",	"Total_Cost",	"Pack_Cost", "Line_Leader"`
+`"TIMESTAMP",	"Machine_ID", "FLAG",	"Batch_ID", "Line",	"Recipe", "Total_Packs",	"Aggregated_Wght",	"Total_GA", "Avg_Speed", "KPI", "Avg_Wght_End",	"AvT1",	"Run_Time",	"Pause_Time",	"Prd_Cost_End",	"Ga_Cost",	"Lbr_Cost",	"Extr_Cost_End",	"Total_Cost",	"Pack_Cost", "Line_Leader", "Notes"`
 
 **SCALE TRANSACTION FORMAT (FLAG = SCALE)**
 
